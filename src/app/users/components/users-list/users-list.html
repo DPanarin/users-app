@@ -1,0 +1,82 @@
+<div class="container">
+  <div class="header">
+    <h1 class="header-name">Users list</h1>
+    <div>Total: {{users().length || 0}}</div>
+    <button matButton="tonal" type="button" (click)="openAddEditDialog()"><mat-icon>add</mat-icon> Add new user</button>
+  </div>
+  <div class="list-controls">
+    <form class="list-form" [formGroup]="form">
+      <div>
+        <div class="group-name">List search: </div>
+        <mat-form-field appearance="outline" class="margin-right">
+          <mat-label>Search</mat-label>
+          <input matInput type="text" formControlName="searchString">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Search by field:</mat-label>
+          <mat-select formControlName="filterBy">
+            @for (option of selectOptions; track option.value) {
+              <mat-option [value]="option.value">{{option.label}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="view-switcher">
+        <mat-radio-group aria-label="Select list display type" [formControl]="displayType">
+          <mat-radio-button [value]="'grid'">Grid view</mat-radio-button>
+          <mat-radio-button [value]="'list'">List view</mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div>
+        <div class="group-name">List filtering: </div>
+        <mat-form-field appearance="outline" class="margin-right">
+          <mat-label>Sort order:</mat-label>
+          <mat-select formControlName="sortOrder">
+            @for (sortOrder of sortOrders; track sortOrder) {
+              <mat-option [value]="sortOrder">{{ sortOrder }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Sort by field:</mat-label>
+          <mat-select formControlName="sortBy">
+            @for (option of selectOptions; track option.value) {
+              <mat-option [value]="option.value">{{option.label}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </form>
+
+  </div>
+
+  <div class="list">
+    @if (isLoading()) {
+      <div class="loading-block">
+        <mat-progress-spinner
+          [mode]="'indeterminate'"
+          [diameter]="20">
+        </mat-progress-spinner>
+        <p>Loading users...</p>
+      </div>
+    } @else {
+      @if (!!users().length) {
+        @if (displayType.value === 'grid') {
+          <app-users-grid [items]="users()"></app-users-grid>
+        } @else {
+          @for (user of users(); track user.id) {
+            <app-list-item [item]="user"
+                           (editItem)="openAddEditDialog($event)"
+                           (deleteItem)="onDeleteItem($event)"></app-list-item>
+          }
+        }
+      } @else {
+        <div class="no-items-found">
+          <span>No users found.</span>
+          <button matButton type="button" (click)="openAddEditDialog()"><mat-icon>add</mat-icon> Add new user</button>
+        </div>
+      }
+    }
+  </div>
+</div>
+

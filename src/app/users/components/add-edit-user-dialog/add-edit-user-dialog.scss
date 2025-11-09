@@ -1,0 +1,15 @@
+.dialog-title {
+  background-color: #2d6caf;
+  span {
+    color: white;
+  }
+}
+
+.dialog-content {
+  padding-top: 20px !important;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

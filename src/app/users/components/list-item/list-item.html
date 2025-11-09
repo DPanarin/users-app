@@ -1,0 +1,20 @@
+<div class="list-item" [routerLink]="['../', item?.id]">
+  <div>
+    <span>-</span>
+    <span class="prop-name">First name: </span><span>{{ (item?.name || '').split(' ')?.[0] }}</span>
+    <span class="prop-name">Last name: </span><span>{{ (item?.name || '').split(' ')?.[1] }}</span>
+    <span class="prop-name">Email: </span><span>{{ item?.email }}</span>
+  </div>
+  <div class="user-actions">
+    <button matMiniFab (click)="$event.stopPropagation(); editItem?.emit(item)" type="button" [matTooltip]="'Edit'">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button matMiniFab (click)="$event.stopPropagation(); deleteItem?.emit(item)" type="button" [matTooltip]="'Delete'">
+      <mat-icon>delete</mat-icon>
+    </button>
+    <button matMiniFab (click)="$event.stopPropagation();" type="button" [routerLink]="['../', item?.id]" [matTooltip]="'Details'">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </div>
+</div>
+

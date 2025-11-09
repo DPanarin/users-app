@@ -1,0 +1,55 @@
+.container {
+  margin-left: 20px;
+  margin-right: 20px;
+
+  .header {
+    margin-bottom: 50px;
+
+    .header-name {
+      color: #00458f;
+    }
+  }
+
+  .loading-block {
+    display: flex;
+    align-items: center;
+
+    mat-progress-spinner {
+      margin-right: 20px;
+    }
+  }
+
+  .details {
+    display: flex;
+
+    .user-image {
+      border: 5px solid #00458f;
+      border-radius: 5px;
+      width: 200px;
+      height: 200px;
+      margin-right: 30px;
+
+    }
+
+    .action-button {
+      margin-bottom: 20px;
+      margin-right: 10px;
+    }
+
+    .prop {
+      display: flex;
+      justify-content: space-between;
+
+      .prop-name {
+        color: #00458f;
+        margin-right: 20px;
+      }
+    }
+  }
+
+  .no-items-found {
+    display: flex;
+    align-items: center;
+  }
+
+}

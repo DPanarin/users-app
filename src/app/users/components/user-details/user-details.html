@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <h1 class="header-name">User details</h1>
+    <button matButton [routerLink]="['../', 'list']"><mat-icon>arrow_back</mat-icon> Back to list</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-block">
+      <mat-progress-spinner
+        [mode]="'indeterminate'"
+        [diameter]="20">
+      </mat-progress-spinner>
+      <p>Loading details...</p>
+    </div>
+  } @else {
+    @if (!!userDetails()) {
+      <div class="details">
+        <div class="user-image">
+          <img src="https://picsum.photos/200/200?random=car">
+        </div>
+        <div>
+          <div>
+            <button class="action-button" matMiniFab (click)="editItem()" type="button" [matTooltip]="'Edit'">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button class="action-button" matMiniFab (click)="deleteItem()" type="button" [matTooltip]="'Delete'">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          <div class="prop"><span class="prop-name">First name:</span><span>{{(userDetails()?.name || '').split(' ')?.[0]}}</span></div>
+          <div class="prop"><span class="prop-name">Last name:</span><span>{{(userDetails()?.name || '').split(' ')?.[1]}}</span></div>
+          <div class="prop"><span class="prop-name">Email:</span><span>{{userDetails()?.email}}</span></div>
+          <div class="prop"><span class="prop-name">Phone:</span><span>{{userDetails()?.phone}}</span></div>
+        </div>
+      </div>
+    } @else {
+      <p>Data not found.</p>
+    }
+  }
+</div>
+

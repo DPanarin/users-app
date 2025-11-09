@@ -1,0 +1,19 @@
+<div mat-dialog-title class="dialog-title">
+  <span>{{ dialogHeaderText }}</span>
+</div>
+<div matDialogContent class="dialog-content">
+  <span>{{data.confirmationText}}</span>
+</div>
+<div matDialogActions>
+  @if (shouldShowCancelButton) {
+    <button mat-button type="button" [mat-dialog-close]="false">
+      <mat-icon>close</mat-icon>
+      {{ cancelButtonText }}
+    </button>
+  }
+  <button mat-stroked-button color="accent" [mat-dialog-close]="true">
+    <mat-icon>check</mat-icon>
+    {{ confirmButtonText }}
+  </button>
+</div>
+
